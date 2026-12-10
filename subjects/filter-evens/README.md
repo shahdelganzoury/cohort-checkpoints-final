@@ -27,13 +27,12 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.FilterEvens([]int{-2, 3, 0, 4, 4}))
-	fmt.Println(piscine.FilterEvens([]int{1, -3, 5}))
-	fmt.Println(piscine.FilterEvens(nil))
+	fmt.Println(FilterEvens([]int{-2, 3, 0, 4, 4}))
+	fmt.Println(FilterEvens([]int{1, -3, 5}))
+	fmt.Println(FilterEvens(nil))
 }
 ```
 

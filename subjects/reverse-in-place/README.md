@@ -25,20 +25,19 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
 	values := []int{1, 2, 3}
-	piscine.ReverseInPlace(values)
+ReverseInPlace(values)
 	fmt.Println(values)
 
 	one := []int{5}
-	piscine.ReverseInPlace(one)
+ReverseInPlace(one)
 	fmt.Println(one)
 
 	pair := []int{-1, 0, 3, 3}
-	piscine.ReverseInPlace(pair)
+ReverseInPlace(pair)
 	fmt.Println(pair)
 }
 ```

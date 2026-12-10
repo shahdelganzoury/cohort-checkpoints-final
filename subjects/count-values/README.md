@@ -26,13 +26,12 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.CountValues([]int{2, -1, 2, 0}))
-	fmt.Println(piscine.CountValues([]int{0, 0, 0}))
-	fmt.Println(piscine.CountValues(nil))
+	fmt.Println(CountValues([]int{2, -1, 2, 0}))
+	fmt.Println(CountValues([]int{0, 0, 0}))
+	fmt.Println(CountValues(nil))
 }
 ```
 

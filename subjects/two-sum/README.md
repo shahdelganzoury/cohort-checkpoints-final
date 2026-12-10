@@ -27,12 +27,11 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.TwoSum([]int{8, 1, 6, 4}, 10))
-	fmt.Println(piscine.TwoSum([]int{3, 3}, 6))
+	fmt.Println(TwoSum([]int{8, 1, 6, 4}, 10))
+	fmt.Println(TwoSum([]int{3, 3}, 6))
 }
 ```
 

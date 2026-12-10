@@ -27,14 +27,13 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.LastCopy([]int{1, 2, 3, 4}, 2))
-	fmt.Println(piscine.LastCopy([]int{7}, -1))
-	fmt.Println(piscine.LastCopy([]int{6, 8}, 99))
-	fmt.Println(piscine.LastCopy(nil, 3))
+	fmt.Println(LastCopy([]int{1, 2, 3, 4}, 2))
+	fmt.Println(LastCopy([]int{7}, -1))
+	fmt.Println(LastCopy([]int{6, 8}, 99))
+	fmt.Println(LastCopy(nil, 3))
 }
 ```
 

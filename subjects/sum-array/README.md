@@ -24,13 +24,12 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.SumArray([]int{4, -2, 7}))
-	fmt.Println(piscine.SumArray(nil))
-	fmt.Println(piscine.SumArray([]int{-9, -8, 0}))
+	fmt.Println(SumArray([]int{4, -2, 7}))
+	fmt.Println(SumArray(nil))
+	fmt.Println(SumArray([]int{-9, -8, 0}))
 }
 ```
 

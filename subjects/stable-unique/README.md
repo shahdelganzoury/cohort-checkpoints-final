@@ -28,13 +28,12 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.StableUnique([]string{"go", "", "go", "Go"}))
-	fmt.Println(piscine.StableUnique([]string{"b", "aa", "b", "a", "aa"}))
-	fmt.Println(piscine.StableUnique(nil))
+	fmt.Println(StableUnique([]string{"go", "", "go", "Go"}))
+	fmt.Println(StableUnique([]string{"b", "aa", "b", "a", "aa"}))
+	fmt.Println(StableUnique(nil))
 }
 ```
 

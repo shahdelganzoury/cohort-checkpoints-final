@@ -26,13 +26,12 @@ package main
 
 import (
 	"fmt"
-	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.EqualCounts(map[string]int{"x": 0}, map[string]int{"y": 0}))
-	fmt.Println(piscine.EqualCounts(nil, map[string]int{}))
-	fmt.Println(piscine.EqualCounts(map[string]int{"a": 1}, map[string]int{"a": 2}))
+	fmt.Println(EqualCounts(map[string]int{"x": 0}, map[string]int{"y": 0}))
+	fmt.Println(EqualCounts(nil, map[string]int{}))
+	fmt.Println(EqualCounts(map[string]int{"a": 1}, map[string]int{"a": 2}))
 }
 ```
 
