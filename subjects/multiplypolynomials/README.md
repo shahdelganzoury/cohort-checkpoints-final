@@ -2,39 +2,14 @@
 
 ### Instructions
 
-A polynomial is a linked list of terms sorted by `Exp` in **descending** order, with no duplicate exponents and no zero coefficients. Given two polynomials `a` and `b`, return their product as a **new** list in the same form.
+Write a function that takes two polynomials, `a` and `b`, and returns their product as a new list.
 
-Terms whose coefficients cancel to `0` **must not appear**. If either input is `nil`, the product is zero: return `nil`. Do not modify the input lists.
-
-Example 1:
-
-```
-Input: a = [(2,2),(3,0)], b = [(1,1),(1,0)]
-Output: [(2,3),(2,2),(3,1),(3,0)]
-Explanation: (2x^2 + 3)(x + 1) = 2x^3 + 2x^2 + 3x + 3. Each term is written as (Coef,Exp).
-```
-
-Example 2:
-
-```
-Input: a = [(1,1),(1,0)], b = [(1,1),(-1,0)]
-Output: [(1,2),(-1,0)]
-Explanation: (x + 1)(x - 1): the x terms cancel, so they are left out.
-```
-
-Example 3:
-
-```
-Input: a = nil, b = [(5,3)]
-Output: nil
-Explanation: Anything times the zero polynomial is zero.
-```
-
-Constraints:
-
-* Each polynomial has at most `200` terms.
-* `0 <= Exp <= 5000`, `1 <= |Coef| <= 100`
-* Follow up: `O(|a| * |b| + E)` time, where `E` is the largest result exponent.
+- A polynomial is a linked list of terms sorted by `Exp` in descending order, with no duplicate exponents and no zero coefficients.
+- Each term is `(Coef, Exp)`.
+- Terms whose coefficients cancel to `0` must not appear.
+- If either input is `nil`, the product is zero and the function returns `nil`.
+- Do not modify the input lists.
+- Each polynomial has at most `200` terms. `Exp` is from `0` to `5000`, and the absolute value of `Coef` is from `1` to `100`.
 
 ### Allowed structure
 

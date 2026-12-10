@@ -1,17 +1,47 @@
-## Equal Counts
+## equalcounts
 
 ### Instructions
 
-Return true if both maps contain the same keys and counts. A missing key differs from a present key whose count is zero. Nil and empty maps are equal. Preserve both inputs. Use expected O(n) time and O(1) extra space, where n is the larger map size.
+Write a function that takes two `map[string]int` values and returns `true` when they contain the same keys and the same counts.
 
-Submit the function in a Go file using `package main`.
+- A missing key is different from a key whose count is `0`.
+- A `nil` map and an empty map are equal.
+- Do not change either input.
+- Use expected `O(n)` time and `O(1)` extra space, where `n` is the size of the larger map.
 
 ### Expected function
 
 ```go
-func EqualCounts(a, b map[string]int) bool
+func EqualCounts(a, b map[string]int) bool {
+
+}
 ```
 
-### Example
+### Usage
 
-`EqualCounts(map[string]int{"x": 0}, map[string]int{"y": 0})` returns `false`.
+Here is a possible program to test your function:
+
+```go
+package main
+
+import (
+	"fmt"
+	"piscine"
+)
+
+func main() {
+	fmt.Println(piscine.EqualCounts(map[string]int{"x": 0}, map[string]int{"y": 0}))
+	fmt.Println(piscine.EqualCounts(nil, map[string]int{}))
+	fmt.Println(piscine.EqualCounts(map[string]int{"a": 1}, map[string]int{"a": 2}))
+}
+```
+
+And its output:
+
+```console
+$ go run . | cat -e
+false$
+true$
+false$
+$
+```

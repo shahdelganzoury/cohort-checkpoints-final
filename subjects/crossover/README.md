@@ -2,41 +2,14 @@
 
 ### Instructions
 
-Two chromosomes are stored as doubly linked lists of genes (`Val` is a letter). Given their heads `a` and `b`, cut `a` after its first `i` nodes and `b` after its first `j` nodes, then **swap the two tails**. Return the new heads of `a` and `b`, in that order.
+Write a function that takes two doubly linked lists, `a` and `b`, and two `int` values, `i` and `j`, and returns the new heads of `a` and `b`, in that order.
 
-If `i` is `0`, the whole of `a` is its tail. If `i` is at least the length of `a`, its tail is empty. The same goes for `j` and `b`.
-
-After the swap **every `Prev` pointer must be correct**, and each head's `Prev` must be `nil`. Do not create new nodes.
-
-Example 1:
-
-```
-Input: a = "AAAA", b = "bbbbb", i = 2, j = 1
-Output: a = "AAbbbb", b = "bAA"
-Explanation: a keeps "AA" and takes b's tail "bbbb"; b keeps "b" and takes a's tail "AA".
-```
-
-Example 2:
-
-```
-Input: a = "ABC", b = "xyz", i = 0, j = 3
-Output: a = "" (nil), b = "xyzABC"
-Explanation: All of a is its tail and b's tail is empty, so a becomes empty.
-```
-
-Example 3:
-
-```
-Input: a = "ABC", b = "xy", i = 10, j = 1
-Output: a = "ABCy", b = "x"
-Explanation: i is past the end of a, so a gives away an empty tail.
-```
-
-Constraints:
-
-* The number of nodes in each list is in the range `[0, 10000]`.
-* `0 <= i, j <= 20000`
-* Follow up: solve it in `O(i + j)` time and `O(1)` memory.
+- Each list is a chain of genes, and `Val` is a letter.
+- Cut `a` after its first `i` nodes and `b` after its first `j` nodes, then swap the two tails.
+- If `i` is `0`, the whole of `a` is its tail. If `i` is at least the length of `a`, its tail is empty. The same goes for `j` and `b`.
+- After the swap every `Prev` pointer must be correct, and each head's `Prev` must be `nil`.
+- Do not create new nodes.
+- Each list has from `0` to `10000` nodes, and `i` and `j` are from `0` to `20000`.
 
 ### Allowed structure
 

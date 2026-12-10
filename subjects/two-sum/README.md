@@ -1,17 +1,46 @@
-## Two Sum
+## twosum
 
 ### Instructions
 
-Return the zero-based indices of two distinct elements whose sum equals `target`. Each input has exactly one valid pair. Either index order is accepted. `2 <= len(nums) <= 10000`, and each element and target is in `[-1000000000, 1000000000]`. Use expected O(n) time and at most O(n) extra space. Pair-by-pair quadratic search fails the performance test. Source: [LeetCode 1](https://leetcode.com/problems/two-sum/).
+Write a function that takes a slice of `int` and a `target`, and returns the zero-based indexes of two different elements whose sum equals `target`.
 
-Submit the function in a Go file using `package main`.
+- Each input has exactly one valid pair.
+- Either index order is accepted.
+- `2 <= len(nums) <= 10000`.
+- Each element and the target are in the range `-1000000000` to `1000000000`.
+- Use expected `O(n)` time and at most `O(n)` extra space.
 
 ### Expected function
 
 ```go
-func TwoSum(nums []int, target int) []int
+func TwoSum(nums []int, target int) []int {
+
+}
 ```
 
-### Example
+### Usage
 
-`TwoSum([]int{8, 1, 6, 4}, 10)` can return `[]int{2, 3}` or `[]int{3, 2}`.
+Here is a possible program to test your function:
+
+```go
+package main
+
+import (
+	"fmt"
+	"piscine"
+)
+
+func main() {
+	fmt.Println(piscine.TwoSum([]int{8, 1, 6, 4}, 10))
+	fmt.Println(piscine.TwoSum([]int{3, 3}, 6))
+}
+```
+
+And its output:
+
+```console
+$ go run . | cat -e
+[2 3]$
+[0 1]$
+$
+```

@@ -2,41 +2,15 @@
 
 ### Instructions
 
-Each node holds a closed interval `[Start, End]`. The list is kept **sorted by `Start`**, and no two of its intervals overlap. Given the `head` and a new interval `[start, end]`, add it and **merge every interval it overlaps on the fly**. Return the head.
+Write a function that takes the `head` of a list of closed intervals and a new interval `[start, end]`, and returns the head after that interval has been added.
 
-Intervals that touch also merge: `[1,3]` and `[3,5]` become `[1,5]`, but `[1,2]` and `[3,4]` stay apart. One new interval can swallow many existing ones.
-
-Create **at most one new node per call**, and unlink the nodes you merge away. If `start > end`, return the list unchanged.
-
-Example 1:
-
-```
-Input: head = [[1,3],[5,6],[10,12]], add [3,4]
-Output: [[1,4],[5,6],[10,12]]
-Explanation: [3,4] touches [1,3], so they merge into [1,4].
-```
-
-Example 2:
-
-```
-Input: head = [[1,4],[5,6],[7,7],[8,9],[10,12]], add [2,11]
-Output: [[1,12]]
-Explanation: [2,11] overlaps every interval, so they all collapse into one.
-```
-
-Example 3:
-
-```
-Input: head = [], add [4,4]
-Output: [[4,4]]
-Explanation: The new interval becomes the only node.
-```
-
-Constraints:
-
-* The number of nodes is in the range `[0, 10000]`.
-* `-1000000000 <= start, end <= 1000000000`
-* Follow up: one pass, `O(n)` time per call and `O(1)` extra memory.
+- Each node holds `[Start, End]`. The list is sorted by `Start`, and no two of its intervals overlap.
+- Merge every interval the new one overlaps, including intervals that only touch. `[1, 3]` and `[3, 5]` become `[1, 5]`. `[1, 2]` and `[3, 4]` stay apart.
+- One new interval can swallow many existing ones.
+- Create at most one new node per call, and unlink the nodes you merge away.
+- If `start` is greater than `end`, return the list unchanged.
+- An empty list becomes a single node holding the new interval.
+- The number of nodes is from `0` to `10000`. `start` and `end` are from `-1000000000` to `1000000000`.
 
 ### Allowed structure
 

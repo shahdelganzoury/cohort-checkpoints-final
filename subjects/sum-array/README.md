@@ -1,17 +1,45 @@
-## Sum Array
+## sumarray
 
 ### Instructions
 
-Add all the integers. An empty or nil slice returns `0`. Use O(n) time and O(1) auxiliary space.
+Write a function that takes a slice of `int` and returns the sum of its elements as an `int`.
 
-Submit the function in a Go file using `package main`.
+- An empty slice or a `nil` slice returns `0`.
+- Use `O(n)` time and `O(1)` auxiliary space.
 
 ### Expected function
 
 ```go
-func SumArray(values []int) int
+func SumArray(values []int) int {
+
+}
 ```
 
-### Example
+### Usage
 
-SumArray([]int{4, -2, 7}) == 9
+Here is a possible program to test your function:
+
+```go
+package main
+
+import (
+	"fmt"
+	"piscine"
+)
+
+func main() {
+	fmt.Println(piscine.SumArray([]int{4, -2, 7}))
+	fmt.Println(piscine.SumArray(nil))
+	fmt.Println(piscine.SumArray([]int{-9, -8, 0}))
+}
+```
+
+And its output:
+
+```console
+$ go run . | cat -e
+9$
+0$
+-17$
+$
+```

@@ -1,17 +1,49 @@
-## Stable Unique
+## stableunique
 
 ### Instructions
 
-Return each distinct string once, in first-occurrence order. Strings are case sensitive and the empty string is a valid value. Preserve the input and give the output its own storage. Nil or empty input may produce nil or an empty slice. Use expected O(n) time in the number of strings, apart from the cost of hashing them.
+Write a function that takes a slice of `string` and returns each distinct string once, in the order of its first appearance.
 
-Submit the function in a Go file using `package main`.
+- Matching is case-sensitive: `go` and `Go` are different strings.
+- The empty string is a valid value.
+- Do not change the input slice.
+- The result must use its own storage.
+- A `nil` or empty input may return `nil` or an empty slice.
+- Use expected `O(n)` time in the number of strings, apart from the cost of hashing them.
 
 ### Expected function
 
 ```go
-func StableUnique(values []string) []string
+func StableUnique(values []string) []string {
+
+}
 ```
 
-### Example
+### Usage
 
-`StableUnique([]string{"go", "", "go", "Go"})` returns `[]string{"go", "", "Go"}`.
+Here is a possible program to test your function:
+
+```go
+package main
+
+import (
+	"fmt"
+	"piscine"
+)
+
+func main() {
+	fmt.Println(piscine.StableUnique([]string{"go", "", "go", "Go"}))
+	fmt.Println(piscine.StableUnique([]string{"b", "aa", "b", "a", "aa"}))
+	fmt.Println(piscine.StableUnique(nil))
+}
+```
+
+And its output:
+
+```console
+$ go run . | cat -e
+[go  Go]$
+[b aa a]$
+[]$
+$
+```

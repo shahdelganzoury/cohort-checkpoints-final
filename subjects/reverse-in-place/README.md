@@ -1,17 +1,54 @@
-## Reverse In Place
+## reverseinplace
 
 ### Instructions
 
-Reverse the elements in the caller’s slice in O(n) time and O(1) auxiliary space. Nil and empty slices are valid. Leave elements outside the supplied slice untouched.
+Write a function that reverses the elements of a slice of `int` in place.
 
-Submit the function in a Go file using `package main`.
+- Use `O(n)` time and `O(1)` auxiliary space.
+- A `nil` slice and an empty slice are valid.
+- Do not change elements outside the supplied slice.
 
 ### Expected function
 
 ```go
-func ReverseInPlace(values []int)
+func ReverseInPlace(values []int) {
+
+}
 ```
 
-### Example
+### Usage
 
-After `ReverseInPlace(values)` with `values := []int{1, 2, 3}`, `values` is `[]int{3, 2, 1}`.
+Here is a possible program to test your function:
+
+```go
+package main
+
+import (
+	"fmt"
+	"piscine"
+)
+
+func main() {
+	values := []int{1, 2, 3}
+	piscine.ReverseInPlace(values)
+	fmt.Println(values)
+
+	one := []int{5}
+	piscine.ReverseInPlace(one)
+	fmt.Println(one)
+
+	pair := []int{-1, 0, 3, 3}
+	piscine.ReverseInPlace(pair)
+	fmt.Println(pair)
+}
+```
+
+And its output:
+
+```console
+$ go run . | cat -e
+[3 2 1]$
+[5]$
+[3 3 0 -1]$
+$
+```

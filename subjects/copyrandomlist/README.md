@@ -2,40 +2,14 @@
 
 ### Instructions
 
-Each node has a `Next` pointer and a `Random` pointer, which may point to any node in the list or be `nil`. Return a **deep copy**: brand-new nodes with the same values, whose `Next` and `Random` pointers form the same shape but point **only to nodes in the copy**, never to the original.
+Write a function that takes the `head` of a list whose nodes have `Next` and `Random` pointers, and returns a deep copy as a `*ListNode`.
 
-Values may repeat, so you cannot match nodes by value. The original list must be **unchanged** when the function returns.
-
-Example 1:
-
-```
-Input: [[7,null],[13,0],[11,4],[10,2],[1,0]]
-Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]
-Explanation: Each node is written as [Val, index of its Random target]. The copy has the same shape but brand-new nodes.
-```
-
-Example 2:
-
-```
-Input: [[3,null],[3,0],[3,null]]
-Output: [[3,null],[3,0],[3,null]]
-Explanation: All values are equal, so Random targets must be matched by node, not by value.
-```
-
-Example 3:
-
-```
-Input: []
-Output: []
-Explanation: An empty list copies to nil.
-```
-
-Constraints:
-
-* The number of nodes is in the range `[0, 1000]`.
-* `-10000 <= Node.Val <= 10000`
-* `Random` is `nil` or points to a node in the same list.
-* Follow up: `O(n)` time and `O(1)` extra memory (no map), restoring the original list.
+- `Random` may point to any node in the list, or be `nil`.
+- The copy is brand-new nodes with the same values. Its `Next` and `Random` pointers form the same shape and point only to nodes in the copy, never to the original.
+- Values may repeat, so match nodes by identity, not by value.
+- The original list must be unchanged when the function returns.
+- An empty list returns `nil`.
+- The number of nodes is from `0` to `1000`, and each `Val` is from `-10000` to `10000`.
 
 ### Allowed structure
 
