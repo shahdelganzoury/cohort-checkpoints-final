@@ -16,14 +16,21 @@ func TestHiddenStableUniqueEdgeCases(t *testing.T) {
 }
 
 func TestHiddenStableUniquePerformance(t *testing.T) {
-	values := make([]string, 40000)
+	values := make([]string, 80000)
 	for i := range values {
 		values[i] = strconv.Itoa(i)
 	}
 	input := append(slices.Clone(values), values...)
-	start := time.Now()
-	checkStableUnique(t, input, values)
-	if time.Since(start) > 2*time.Second {
-		t.Fatal("Stable Unique exceeded its performance budget; track membership with efficient lookups")
+	done := make(chan []string, 1)
+	go func() {
+		done <- StableUnique(input)
+	}()
+	select {
+	case got := <-done:
+		if !slices.Equal(got, values) {
+			t.Fatal("Stable Unique returned the wrong values")
+		}
+	case <-time.After(800 * time.Millisecond):
+		t.Fatal("Stable Unique exceeded its time budget; track membership with efficient lookups")
 	}
 }

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"maps"
 	"testing"
 	"time"
 )
@@ -14,15 +15,22 @@ func TestHiddenCountValuesEdgeCases(t *testing.T) {
 }
 
 func TestHiddenCountValuesPerformance(t *testing.T) {
-	values := make([]int, 60000)
-	want := make(map[int]int, 30000)
+	values := make([]int, 150000)
+	want := make(map[int]int, 75000)
 	for i := range values {
-		values[i] = i%30000 - 15000
+		values[i] = i%75000 - 37500
 		want[values[i]] = 2
 	}
-	start := time.Now()
-	checkCountValues(t, values, want)
-	if time.Since(start) > 2*time.Second {
-		t.Fatal("Count Values exceeded its performance budget; count each value during a single pass")
+	done := make(chan map[int]int, 1)
+	go func() {
+		done <- CountValues(values)
+	}()
+	select {
+	case got := <-done:
+		if !maps.Equal(got, want) {
+			t.Fatal("Count Values returned the wrong counts")
+		}
+	case <-time.After(800 * time.Millisecond):
+		t.Fatal("Count Values exceeded its time budget; count each value during a single pass")
 	}
 }

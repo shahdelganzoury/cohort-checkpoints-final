@@ -16,14 +16,21 @@ func TestHiddenEqualCountsEdgeCases(t *testing.T) {
 }
 
 func TestHiddenEqualCountsPerformance(t *testing.T) {
-	a := make(map[string]int, 30000)
-	for i := 0; i < 30000; i++ {
+	a := make(map[string]int, 80000)
+	for i := 0; i < 80000; i++ {
 		a[strconv.Itoa(i)] = i % 3
 	}
 	b := maps.Clone(a)
-	start := time.Now()
-	checkEqualCounts(t, a, b, true)
-	if time.Since(start) > 2*time.Second {
-		t.Fatal("Equal Counts exceeded its performance budget; compare keys with direct lookups")
+	done := make(chan bool, 1)
+	go func() {
+		done <- EqualCounts(a, b)
+	}()
+	select {
+	case got := <-done:
+		if !got {
+			t.Fatal("Equal Counts returned false for equal maps")
+		}
+	case <-time.After(800 * time.Millisecond):
+		t.Fatal("Equal Counts exceeded its time budget; compare keys with direct lookups")
 	}
 }

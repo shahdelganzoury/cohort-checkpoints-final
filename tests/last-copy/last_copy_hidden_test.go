@@ -3,7 +3,9 @@
 package main
 
 import (
+	"slices"
 	"testing"
+	"time"
 )
 
 func TestHiddenLastCopyEdgeCases(t *testing.T) {
@@ -22,5 +24,25 @@ func TestHiddenLastCopySmallSuffix(t *testing.T) {
 	got[0] = 7
 	if values[len(values)-1] != 42 {
 		t.Fatal("suffix shares input storage")
+	}
+}
+
+func TestHiddenLastCopyPerformance(t *testing.T) {
+	values := make([]int, 150000)
+	for i := range values {
+		values[i] = i
+	}
+	want := []int{149990, 149991, 149992, 149993, 149994, 149995, 149996, 149997, 149998, 149999}
+	done := make(chan []int, 1)
+	go func() {
+		done <- LastCopy(values, 10)
+	}()
+	select {
+	case got := <-done:
+		if !slices.Equal(got, want) {
+			t.Fatal("Last Copy returned the wrong suffix")
+		}
+	case <-time.After(800 * time.Millisecond):
+		t.Fatal("Last Copy exceeded its time budget; copy only the requested suffix")
 	}
 }
