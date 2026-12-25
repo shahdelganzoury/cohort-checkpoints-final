@@ -8,6 +8,16 @@ if [ -z "$EXERCISE" ]; then
   exit 1
 fi
 
+# Alias mapping for 01 Edu locked internal exercise names
+case "$EXERCISE" in
+  onlya)      EXERCISE="maxwindowsum" ;;
+  digitlen)   EXERCISE="countwindows" ;;
+  chunk)      EXERCISE="longestuniquesubstring" ;;
+  wordflip)   EXERCISE="longestkdistinct" ;;
+  piglatin)   EXERCISE="minwindow" ;;
+  brackets)   EXERCISE="maxslidingwindow" ;;
+esac
+
 TEST_DIR="/app/tests/$EXERCISE"
 
 if [ ! -d "$TEST_DIR" ]; then
