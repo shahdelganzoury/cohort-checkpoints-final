@@ -1,3 +1,10 @@
+```terminal
+cd C:\Users\Lenovo\Downloads\cohort-checkpoints-final
+docker login
+docker build -t shahdbahaa/cohort-tester:v1.0 .
+docker push shahdbahaa/cohort-tester:v1.0
+```
+
 ## dealcards
 
 ### Instructions
